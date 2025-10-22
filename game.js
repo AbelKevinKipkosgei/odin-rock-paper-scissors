@@ -1,9 +1,6 @@
-let humanScore = 0;
-let computerScore = 0;
-
 // Function to get a random computer choice
 function getComputerChoice() {
-  choices = ["rock", "paper", "scissors"];
+  const choices = ["rock", "paper", "scissors"];
   let randomIndex = Math.floor(Math.random() * choices.length);
   let randomComputerChoice = choices[randomIndex];
   return randomComputerChoice;
@@ -11,7 +8,7 @@ function getComputerChoice() {
 
 // Function to get a user input using the prompt
 function getHumanChoice() {
-  choice = prompt("Enter your choice (rock, paper, scissors): ");
+  const choice = prompt("Enter your choice (rock, paper, scissors): ");
   return choice;
 }
 
@@ -21,7 +18,8 @@ function playRound(humanChoice, computerChoice) {
   computerChoice = computerChoice.toLowerCase();
 
   if (humanChoice === computerChoice) {
-    return `It's a tie! You both chose ${humanChoice}.`;
+    console.log(`It's a tie! You both chose ${capitalize(humanChoice)}`);
+    return "tie";
   }
 
   if (
@@ -29,19 +27,56 @@ function playRound(humanChoice, computerChoice) {
     (humanChoice === "paper" && computerChoice === "rock") ||
     (humanChoice === "scissors" && computerChoice === "paper")
   ) {
-    humanScore++;
-    return `You win! ${humanChoice
-      .charAt(0)
-      .toUpperCase()} beats ${computerChoice.charAt(0).toUpperCase()}.`;
+    console.log(
+      `You win! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}`
+    );
+    return "human";
   } else {
-    computerScore++;
-    return `You lose! ${computerChoice
-      .charAt(0)
-      .toUpperCase()} beats ${humanChoice.charAt(0).toUpperCase()}.`;
+    console.log(
+      `You lose! ${capitalize(computerChoice)} beats ${capitalize(humanChoice)}`
+    );
+    return "computer";
   }
 }
 
-// Function calls and assignment
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection);
+// Helper function to capitalize first letter
+function capitalize(choiceWord) {
+  let titleCaseChoice =
+    choiceWord.charAt(0).toUpperCase() + choiceWord.slice(1).toLowerCase();
+  return titleCaseChoice;
+}
+
+// Function to simulate 5 rounds of the game
+function playGame() {
+  let humanScore = 0;
+  let computerScore = 0;
+  let round;
+
+  for (round = 1; round <= 5; round++) {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    const winner = playRound(humanSelection, computerSelection);
+
+    if (winner === "human") {
+      humanScore++;
+      console.log(`Round: ${round}, Winner: You`);
+    } else if (winner === "computer") {
+      computerScore++;
+      console.log(`Round: ${round}, Winner: Computer`);
+    } else if (winner === "tie") {
+      console.log(`Round: ${round}, Winner: Tie`);
+    }
+  }
+
+  // Final results
+  if (humanScore > computerScore) {
+    console.log("You won the game!");
+  } else if (computerScore > humanScore) {
+    console.log("Computer won the game!");
+  } else {
+    console.log("It's a tie!");
+  }
+}
+
+// Start game
+playGame();
