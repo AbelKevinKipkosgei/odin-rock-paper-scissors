@@ -4,3 +4,10 @@ function getComputerChoice() {
   let randomComputerChoice = choices[randomIndex];
   return randomComputerChoice;
 }
+
+function getHumanChoice() {
+  choice = prompt("Enter your choice (rock, paper, scissors): ");
+  return choice;
+}
+
+getHumanChoice();
